@@ -54,7 +54,7 @@ jobs:
           GROQ_API_KEY: test-key
         run: |
           cd backend
-          pytest tests/ -v --tb=short
+          python -m pytest tests/ -v --tb=short
 
   frontend-lint:
     name: Frontend Lint & Build
