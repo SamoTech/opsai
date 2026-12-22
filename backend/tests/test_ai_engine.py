@@ -28,7 +28,7 @@ async def test_analyze_log_returns_structure():
     }'''
     mock_response.usage_metadata = {"total_tokens": 250}
 
-    with patch.object(engine.llm, 'ainvoke', new_callable=AsyncMock, return_value=mock_response):
+    with patch.object(type(engine.llm), 'ainvoke', new_callable=AsyncMock, return_value=mock_response):
         result = await engine.analyze_log(SAMPLE_LOG, "CI Build")
 
     assert result["root_cause_category"] == "dependency"
@@ -45,7 +45,7 @@ async def test_analyze_log_handles_invalid_json():
     mock_response.content = "This is not valid JSON at all."
     mock_response.usage_metadata = {}
 
-    with patch.object(engine.llm, 'ainvoke', new_callable=AsyncMock, return_value=mock_response):
+    with patch.object(type(engine.llm), 'ainvoke', new_callable=AsyncMock, return_value=mock_response):
         result = await engine.analyze_log(SAMPLE_LOG)
 
     assert result["root_cause_category"] == "unknown"
