@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // 'standalone' removed — not compatible with Vercel
+  ...(process.env.DOCKER_BUILD === '1' ? { output: 'standalone' } : {}),
   reactStrictMode: true,
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
